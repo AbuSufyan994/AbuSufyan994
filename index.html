@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Humari Chat</title>
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" hidden><div class="card">
+<img src="icon-192.png" alt="" width="88" height="88"><h1>Humari Chat</h1>
+<input id="name" placeholder="Aap ka naam" hidden>
+<input id="username" placeholder="Username (jaise ali123)" pattern="[A-Za-z0-9_]{3,20}" hidden>
+<input id="email" type="email" placeholder="Email" required>
+<input id="password" type="password" placeholder="Password (kam se kam 6)" minlength="6" required>
+<button id="go">Login</button>
+<button type="button" id="swap">Naya account banayein</button>
+<p id="loginError" role="alert"></p></div></form>
+<main id="home" hidden>
+<header><div class="who"><b>Humari Chat</b><small id="myName"></small></div>    <button id="theme" title="Dark / Light" aria-label="Dark or light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+    <button id="logout" title="Logout" aria-label="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg></button>
+</header>
+<nav><button data-tab="chats">Chats</button><button data-tab="status">Status</button><button data-tab="calls">Calls</button></nav>
+<div id="rows"></div><button id="add">+</button>
+<input id="statusFile" type="file" accept="image/*" hidden>
+</main>
+<main id="chat" hidden>
+  <header>
+    <button id="back" aria-label="Wapas">←</button>
+    <div id="avatar"></div>
+    <div class="who"><b id="peerName">...</b><small id="status"></small></div>
+    <button id="voiceCall" title="Voice call" aria-label="Voice call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+    <button id="videoCall" title="Video call" aria-label="Video call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></svg></button>
+  </header>
+  <section id="list"></section>
+  <div id="replyBar" hidden><span id="replyText"></span><button id="replyCancel" aria-label="Cancel reply">✕</button></div>
+  <footer><div class="pill">
+    <button id="attach" aria-label="Attach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 16.7a1.7 1.7 0 0 1-2.4-2.4L15 6.5"/></svg></button>
+    <input id="file" type="file" hidden>
+    <textarea id="text" rows="1" placeholder="Message likhein..."></textarea></div>
+    <button id="mic" aria-label="Record voice note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button id="send" aria-label="Send" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l17 8-17 8 3-8zM7 12h14"/></svg></button>
+  </footer>
+</main>
+
+<div id="menu" hidden><div class="sheet">
+  <div id="emojis"></div>
+  <button data-a="reply">Reply</button>
+  <button data-a="copy">Copy</button>
+  <button data-a="delete">Delete for everyone</button>
+  <button data-a="close">Cancel</button>
+</div></div>
+
+<div id="call" hidden>
+  <video id="remote" autoplay playsinline></video>
+  <video id="local" autoplay playsinline muted></video>
+  <p id="callStatus"></p>
+  <div class="controls">
+    <button id="accept" class="green">Accept</button>
+    <button id="mute">Mute</button>
+    <button id="hangup" class="red">End</button>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
